@@ -44,45 +44,6 @@ async def compress_image(
             UsageService.record_usage(tool.id, is_error=is_error, bytes_count=content_len)
 
 
-@router.post("/resize", summary="Resize Image Dimensions")
-async def resize_image(
-    file: UploadFile = File(...),
-    width: int | None = Form(None),
-    height: int | None = Form(None),
-    percent: int | None = Form(None),
-    maintain_aspect_ratio: bool = Form(True),
-    session: Session = Depends(get_db),
-) -> Response:
-    """Resize image to specific pixel dimensions or scale percentage."""
-    tool = ToolService.get_tool_by_slug("resize-image", session)
-    if tool and not tool.is_active:
-        raise ToolDisabledError()
-
-    is_error = False
-    content_len = 0
-    try:
-        content, _ = await FileValidator.read_and_validate_image(file)
-        content_len = len(content)
-        result_bytes, filename, media_type = ImageService.resize_image(
-            content,
-            width=width,
-            height=height,
-            percent=percent,
-            maintain_aspect_ratio=maintain_aspect_ratio,
-        )
-        return Response(
-            content=result_bytes,
-            media_type=media_type,
-            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
-        )
-    except Exception:
-        is_error = True
-        raise
-    finally:
-        if tool:
-            UsageService.record_usage(tool.id, is_error=is_error, bytes_count=content_len)
-
-
 @router.post("/convert", summary="Convert Image Format")
 async def convert_image(
     file: UploadFile = File(...),

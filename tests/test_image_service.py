@@ -26,19 +26,6 @@ def test_compress_image():
     assert len(compressed) > 0
 
 
-def test_resize_image():
-    """Verify ImageService resizes image dimensions accurately."""
-    img_bytes = create_test_image("PNG", 200, 100)
-    resized, filename, media_type = ImageService.resize_image(
-        img_bytes,
-        width=100,
-        height=50,
-        maintain_aspect_ratio=False,
-    )
-    with Image.open(io.BytesIO(resized)) as img:
-        assert img.size == (100, 50)
-
-
 def test_convert_image():
     """Verify ImageService converts format between PNG and WebP."""
     img_bytes = create_test_image("PNG", 100, 100)

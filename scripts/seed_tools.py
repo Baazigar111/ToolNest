@@ -86,18 +86,6 @@ TOOLS = [
     },
     {
         "category_slug": "image",
-        "slug": "resize-image",
-        "name": "Resize Image",
-        "tool_type": "image",
-        "endpoint": "/api/image/resize",
-        "description": "Change image pixel dimensions or percentage while locking aspect ratio.",
-        "seo_title": "Resize Image Dimensions Online Free - ToolNest",
-        "meta_description": "Resize photos by pixels or percentage with aspect ratio lock up to 6000px.",
-        "canonical_path": "/resize-image",
-        "how_to_steps": ["Upload image", "Enter new width and height or percentage", "Toggle aspect ratio lock", "Download resized image"],
-    },
-    {
-        "category_slug": "image",
         "slug": "convert-image",
         "name": "Convert Image",
         "tool_type": "image",
