@@ -53,6 +53,12 @@
       </p>
     </div>
   </div>
+  {% elif tool.slug == 'pdf-to-image' %}
+  <div class="tool-options" style="margin-top: 1.5rem;">
+    <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin: 0; padding: 0.6rem 0.85rem; background: rgba(255,255,255,0.03); border: 1px dashed var(--color-border); border-radius: var(--radius-md);">
+      Converted images are saved in <strong>PNG format</strong>. If you upload a PDF with more than 1 page, it will download as a <strong>ZIP folder</strong> containing all pages in PNG format.
+    </p>
+  </div>
   {% elif tool.slug == 'convert-image' %}
   <div class="tool-options" style="margin-top: 1.5rem;">
     <label style="font-size: 0.875rem; font-weight: 600; display: block; margin-bottom: 0.5rem;">Target Format:</label>

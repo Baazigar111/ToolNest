@@ -65,11 +65,11 @@ TOOLS = [
         "name": "PDF to Image",
         "tool_type": "pdf",
         "endpoint": "/api/pdf/to-image",
-        "description": "Convert PDF pages into high-resolution PNG or JPG images.",
-        "seo_title": "Convert PDF to JPG or PNG Online Free - ToolNest",
-        "meta_description": "Convert PDF pages up to 15 pages into clean PNG or JPG images packaged as a ZIP.",
+        "description": "Convert PDF pages into high-resolution PNG images. If you upload a PDF with more than 1 page, it downloads as a ZIP folder with all pages inside in PNG format.",
+        "seo_title": "Convert PDF to PNG Online Free - ToolNest",
+        "meta_description": "Convert PDF pages (up to 15 pages) into clean PNG images. Multi-page PDFs download as a ZIP folder containing all pages in PNG format.",
         "canonical_path": "/pdf-to-image",
-        "how_to_steps": ["Upload your PDF", "Choose output format (PNG or JPG) and DPI", "Click Convert to Image", "Download ZIP file"],
+        "how_to_steps": ["Upload your PDF (up to 15 pages)", "Click PDF to Image to convert pages to PNG format", "Download your PNG image (single page) or ZIP folder containing all pages in PNG format (more than 1 page)"],
     },
     # Image Tools
     {
